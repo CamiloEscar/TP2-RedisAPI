@@ -1,0 +1,66 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Lista de Episodios</title>
+    <link
+      rel="stylesheet"
+      type="text/css"
+      href="{{ url_for('static', filename='styles.css') }}"
+    />
+  </head>
+  <body>
+    <h1>Lista de Episodios</h1>
+
+    {% if episodios %}
+      {% for temporada, lista_episodios in episodios.items() %}
+        <h2>{{ temporada }}</h2>
+
+        <ul>
+          {% for episodio in lista_episodios %}
+            <li class="episode-item">
+
+              <span class="episode-title">
+                {{ episodio.number }}: {{ episodio.title }}
+              </span>
+
+              <div class="episode-actions">
+
+                {% if episodio.status == "available" %}
+
+                  <a
+                    class="button button-success"
+                    href="/reservar/{{ temporada|replace(' ', '+') }}/{{ episodio.number }}"
+                  >
+                    Reservar
+                  </a>
+
+                {% elif episodio.status == "reserved" %}
+
+                  <a
+                    class="button button-info"
+                    href="/confirm/{{ temporada|replace(' ', '+') }}/{{ episodio.number }}"
+                  >
+                    Pagar
+                  </a>
+
+                {% elif episodio.status == "rented" %}
+
+                  <span class="button button-danger">
+                    Ya alquilado
+                  </span>
+
+                {% endif %}
+
+              </div>
+
+            </li>
+          {% endfor %}
+        </ul>
+
+      {% endfor %}
+    {% else %}
+      <p>No hay episodios disponibles.</p>
+    {% endif %}
+
+  </body>
+</html>

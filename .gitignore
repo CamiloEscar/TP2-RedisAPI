@@ -1,0 +1,60 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Entornos virtuales
+venv/
+env/
+ENV/
+.venv/
+
+# Archivos de configuración sensibles
+instance/
+*.env
+.env
+.env.*
+
+# Archivos de Flask
+*.db
+*.sqlite3
+instance/*.db
+
+# Logs
+*.log
+
+# Archivos de sistema
+.DS_Store
+Thumbs.db
+
+# Archivos de IDEs / editores
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# Archivos de testing / coverage
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+.hypothesis/
+
+# Archivos de dependencias
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Distribución / packaging
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# Archivos temporales
+*.swp
+*.tmp
+
+# Archivos estáticos generados (opcional según tu caso)
+staticfiles/
